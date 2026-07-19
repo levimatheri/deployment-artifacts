@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+
+# User-specific
+*.user
+*.suo
+
+# Rider / VS
+.idea/
+.vs/
+
+# Local secrets / env
+appsettings.*.local.json
+*.env

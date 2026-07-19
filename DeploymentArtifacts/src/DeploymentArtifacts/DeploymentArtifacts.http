@@ -1,0 +1,60 @@
+@host = http://localhost:5000
+
+### 1. Register an artifact expecting 3 chunks
+PUT {{host}}/artifacts/my-template
+Content-Type: application/json
+
+{
+  "properties": {
+    "expectedChunkCount": 3
+  }
+}
+
+### 2. PUT chunk 0 (base64 of "hello ")
+PUT {{host}}/artifacts/my-template/items/0
+Content-Type: application/json
+
+{
+  "properties": {
+    "data": "aGVsbG8g"
+  }
+}
+
+### 3. PUT chunk 1 (base64 of "brave ")
+PUT {{host}}/artifacts/my-template/items/1
+Content-Type: application/json
+
+{
+  "properties": {
+    "data": "YnJhdmUg"
+  }
+}
+
+### 4. PUT chunk 2 (base64 of "world")
+PUT {{host}}/artifacts/my-template/items/2
+Content-Type: application/json
+
+{
+  "properties": {
+    "data": "d29ybGQ="
+  }
+}
+
+### 5. Deploy (reassemble) referencing the artifact id
+PUT {{host}}/deployments/my-deployment
+Content-Type: application/json
+
+{
+  "properties": {
+    "artifactId": "my-template"
+  }
+}
+
+### 6. Inspect artifact
+GET {{host}}/artifacts/my-template
+
+### 7. Inspect items
+GET {{host}}/artifacts/my-template/items
+
+### 8. Inspect deployment
+GET {{host}}/deployments/my-deployment
